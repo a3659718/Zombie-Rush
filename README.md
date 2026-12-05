@@ -3,6 +3,8 @@
 > **180 Seconds. Endless Zombies. One Survivor.**
 > 180 秒。無盡殭屍。唯一倖存者。
 
+**Play:** <https://a3659718.github.io/Zombie-Rush/> (once GitHub Pages is enabled; see [DEPLOYMENT.md](docs/DEPLOYMENT.md)) · 繁體中文 / English
+
 An original, browser-based **survival action roguelite**. Each match lasts 180 seconds: move, let your
 weapons fire automatically, collect XP gems, pick one of three upgrades per level, evolve weapons,
 survive the horde and defeat the boss. Built for one-finger mobile play and keyboard desktop play,
@@ -71,7 +73,7 @@ See [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for the measured numbers and thei
 - [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) – rules and full content tables
 - [docs/GAME_BALANCE.md](docs/GAME_BALANCE.md) – formulas, numbers, simulation results
 - [docs/PERFORMANCE.md](docs/PERFORMANCE.md) – budgets, techniques, real measurements
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – Cloudflare Pages (and alternatives)
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – GitHub Pages (and alternative hosts)
 - [docs/ROADMAP.md](docs/ROADMAP.md) – what is next
 - [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [CHANGELOG.md](CHANGELOG.md)
 

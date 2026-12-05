@@ -173,7 +173,7 @@ reloads after an accepted update, never on first install, so a running match is 
 
 - CSP meta injected into production `index.html`: `default-src 'self'; script-src 'self'`, no `eval`,
   `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`.
-- `public/_headers` sets `nosniff`, a referrer policy, a permissions policy and cache rules on Cloudflare.
+- `public/_headers` sets `nosniff`, a referrer policy, a permissions policy and cache rules on hosts that support it (e.g. Cloudflare Pages; GitHub Pages ignores it).
 - No `dangerouslySetInnerHTML`; all text goes through React. Imported data is sanitised.
 
 ## Directory map

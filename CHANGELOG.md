@@ -21,7 +21,7 @@ First complete playable version.
   headless simulation.
 - Tests: 66 Vitest tests (unit, integration, headless performance, balance smoke) and 32 Playwright
   E2E tests across 3 device profiles.
-- Docs, GitHub Actions CI and a Cloudflare Pages deploy workflow.
+- Docs, GitHub Actions CI and a GitHub Pages deploy workflow (no secrets needed).
 
 ### Fixed (found during testing)
 

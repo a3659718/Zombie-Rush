@@ -10,7 +10,7 @@ Ordered by the project priorities: Playable > Fun > Replayable > Mobile > Perfor
 2. **Human playtests** (5–10 people, 3 runs each). Use the local Statistics screen to compare pick
    rates with offer rates, death times and causes, and boss clear rates. Validate the bot findings:
    Gunslinger is strong, Pyromancer is weak, and Desert is the hardest map.
-3. **Deploy** to Cloudflare Pages (docs/DEPLOYMENT.md) once a hosting account is connected.
+3. **Deploy:** turn on GitHub Pages (Settings → Pages → Source: GitHub Actions); see docs/DEPLOYMENT.md.
 4. **Tutorial hints** for the first match (move → collect → level up), dismissible.
 
 ## Soon
