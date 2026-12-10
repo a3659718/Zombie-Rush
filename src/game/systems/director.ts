@@ -34,7 +34,7 @@ function budgetRate(w: World, st: StageConfig): number {
   let rate = st.budgetPerSec * diff;
   if (w.cfg.mode === 'endless' && w.time > w.balance.matchLength) {
     rate =
-      w.balance.stages[4].budgetPerSec *
+      w.balance.stages[Math.min(4, w.balance.stages.length - 1)].budgetPerSec *
       diff *
       (1 + (w.time - w.balance.matchLength) * w.balance.endless.budgetGrowth * 0.1);
   }
@@ -124,7 +124,8 @@ function scheduleBosses(w: World): void {
     w.miniBossSpawned = true;
     queueBoss(w, BOSS_BY_ID[w.map.miniBoss], true);
   }
-  if (!w.finalBossSpawned && w.time >= b.bossAt - 2.5) {
+  // wait until any pending (mini) boss has spawned: queueBoss ignores calls while one is pending
+  if (!w.finalBossSpawned && !w.pendingBoss && w.time >= b.bossAt - 2.5) {
     w.finalBossSpawned = true;
     queueBoss(w, BOSS_BY_ID[w.map.boss], false);
     w.nextEndlessBoss = b.bossAt + b.endless.bossEvery;

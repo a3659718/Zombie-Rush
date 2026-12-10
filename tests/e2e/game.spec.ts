@@ -124,3 +124,30 @@ test('no horizontal overflow on the main menu', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test('touch scrolling works inside modals but not on the play field', async ({ page }) => {
+  await startMatch(page);
+  await page.getByTestId('pause-btn').click();
+  await expect(page.getByTestId('pause-menu')).toBeVisible();
+  const prevented = await page.evaluate(() => {
+    const fire = (el: Element) => {
+      const ev = new Event('touchmove', { bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      return ev.defaultPrevented;
+    };
+    return {
+      modal: fire(document.querySelector('[data-testid=pause-menu]')!),
+      field: fire(document.querySelector('[data-testid=game] canvas')!),
+    };
+  });
+  expect(prevented).toEqual({ modal: false, field: true });
+});
+
+test('Space activates a focused button instead of being swallowed', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'keyboard only');
+  await startMatch(page);
+  await page.getByTestId('pause-btn').click();
+  await page.getByTestId('resume-btn').focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByTestId('pause-menu')).toBeHidden();
+});

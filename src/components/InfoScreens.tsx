@@ -9,7 +9,7 @@ import { ACHIEVEMENTS } from '../config/achievements.config';
 import { META_UPGRADES } from '../config/game.config';
 import { buyMeta } from '../progression/progression';
 import { Header } from './CharacterSelect';
-import { download, fmtNum, fmtTime } from '../utils/format';
+import { causeName, download, fmtNum, fmtTime } from '../utils/format';
 import { LANGUAGES } from '../i18n';
 import type { Settings } from '../storage/schema';
 import { GAME } from '../config/game.config';
@@ -255,7 +255,7 @@ export function Stats({ onBack }: { onBack: () => void }) {
           <p>
             {t('stats.deathCauses')}:{' '}
             {topN(A.deathCauses, 5)
-              .map(([id, n]) => `${name(id)} ×${n}`)
+              .map(([id, n]) => `${causeName(id, t)} ×${n}`)
               .join(' · ') || '-'}
           </p>
           <p>

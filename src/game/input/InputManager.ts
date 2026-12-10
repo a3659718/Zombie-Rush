@@ -54,8 +54,17 @@ export class InputManager {
     on(surface, 'pointerup', (e: PointerEvent) => this.pointerUp(e));
     on(surface, 'pointercancel', (e: PointerEvent) => this.pointerUp(e));
     on(surface, 'lostpointercapture', (e: PointerEvent) => this.pointerUp(e));
-    // prevent page scroll / pinch zoom while playing
-    on(surface, 'touchmove', (e: TouchEvent) => e.preventDefault(), { passive: false });
+    // prevent page scroll / pinch zoom while playing, but let modals (level-up, pause, result)
+    // scroll their own content on small screens
+    on(
+      surface,
+      'touchmove',
+      (e: TouchEvent) => {
+        if ((e.target as HTMLElement | null)?.closest?.('.modal')) return;
+        e.preventDefault();
+      },
+      { passive: false },
+    );
     on(surface, 'contextmenu', (e: Event) => e.preventDefault());
   }
 
@@ -77,6 +86,9 @@ export class InputManager {
     if (!this.enabled) return;
     const tag = (e.target as HTMLElement | null)?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    // Space / Enter on a focused button activate that button (keyboard accessibility),
+    // they must not be swallowed or also trigger the skill
+    if ((e.code === 'Space' || e.code === 'Enter') && (tag === 'BUTTON' || tag === 'A')) return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (e.repeat) return;
     this.keys.add(e.code);

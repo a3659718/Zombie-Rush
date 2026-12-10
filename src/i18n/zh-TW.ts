@@ -97,6 +97,15 @@ export const zhTW: Shape<Dict> = {
     build: '目前配置',
     evoTitle: '進化進度',
   },
+  cause: {
+    labLaser: '實驗室雷射',
+    frozenHazard: '冰霜陷阱',
+    desertHazard: '火焰區域',
+    spaceHazard: '隕石撞擊',
+    meteorShower: '流星雨',
+    quit: '放棄',
+    unknown: '未知',
+  },
   result: {
     victory: '勝利',
     perfect: '完美勝利',
@@ -349,7 +358,7 @@ export const zhTW: Shape<Dict> = {
     endless: { name: '無盡生存', desc: '沒有時間限制，每 2 分鐘出現 Boss。' },
     bossRush: { name: 'Boss 連戰', desc: '連續挑戰三隻 Boss，每次擊敗後升級。' },
     oneWeapon: { name: '單一武器', desc: '只能使用初始武器，靠被動打造配置。' },
-    hardcore: { name: '硬核模式', desc: '敵人更強、無法回血，不套用永久強化。' },
+    hardcore: { name: '硬核模式', desc: '敵人更強、完全無法回血，不套用永久強化。' },
   },
   event: {
     supplyDrop: { name: '補給空投', desc: '附近有補給箱落下！' },

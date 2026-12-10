@@ -96,8 +96,11 @@ export function updateBosses(w: World, dt: number): void {
     if (e.atkT > 0) e.atkT -= dt;
     if (e.burnT > 0) {
       e.burnT -= dt;
-      e.hp -= e.burnDps * dt * 0.5;
-      if (e.hp < 1) e.hp = 1; // DoT never finishes a boss; a hit must land
+      // DoT never finishes a boss (a hit must land); count only the damage actually dealt
+      const bd = Math.min(e.burnDps * dt * 0.5, Math.max(0, e.hp - 1));
+      e.hp -= bd;
+      w.stats.damageDealt += bd;
+      if (e.burnSrc) e.burnSrc.damage += bd;
     }
     if (e.slowT > 0) e.slowT -= dt;
     else e.slowF = 1;
@@ -210,22 +213,26 @@ function startTelegraph(w: World, e: Enemy, b: BossState): void {
     tel += 0.3;
   }
   if (pat.kind === 'laser') {
-    for (let i = 0; i < pat.beams; i++) {
-      const a = b.aimAngle + (i / pat.beams) * TAU;
-      spawnHazard(w, {
-        kind: 'laser',
-        owner: 'enemy',
-        x: e.x,
-        y: e.y,
-        r: 18,
-        delay: tel + 0.4,
-        life: 0.35,
-        damage: pat.damage,
-        source: b.def.id,
-        once: true,
-        line: { x2: e.x + Math.cos(a) * pat.length, y2: e.y + Math.sin(a) * pat.length },
-      });
-    }
+    // rotate > 0: a sweeping laser, i.e. follow-up volleys each turned by `rotate` radians.
+    // Every volley is telegraphed by its own warning line before it fires.
+    const volleys = pat.rotate > 0 ? 3 : 1;
+    for (let v = 0; v < volleys; v++)
+      for (let i = 0; i < pat.beams; i++) {
+        const a = b.aimAngle + (i / pat.beams) * TAU + v * pat.rotate;
+        spawnHazard(w, {
+          kind: 'laser',
+          owner: 'enemy',
+          x: e.x,
+          y: e.y,
+          r: 18,
+          delay: tel + 0.4 + v * 0.45,
+          life: 0.35,
+          damage: pat.damage,
+          source: b.def.id,
+          once: true,
+          line: { x2: e.x + Math.cos(a) * pat.length, y2: e.y + Math.sin(a) * pat.length },
+        });
+      }
     tel += 0.4;
   }
   b.t = tel;

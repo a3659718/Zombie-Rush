@@ -45,7 +45,8 @@ export function updatePlayer(w: World, input: PlayerInput, dt: number): void {
   resolveObstacles(w, p, p.r);
 
   if (p.stats.regen > 0 && w.cfg.mode !== 'hardcore') healPlayer(w, p.stats.regen * dt);
-  if (p.skillActiveT > 0 && p.char.skill.kind === 'heal')
+  // hardcore: no healing of any kind (Adrenaline still gives its speed boost)
+  if (p.skillActiveT > 0 && p.char.skill.kind === 'heal' && w.cfg.mode !== 'hardcore')
     healPlayer(w, (p.maxHp * p.char.skill.power * dt) / p.char.skill.duration);
 
   if (input.skill && p.skillCd <= 0) activateSkill(w);
@@ -133,8 +134,10 @@ export function activateSkill(w: World): boolean {
       break;
     }
     case 'blink': {
-      const fx = p.facingX || 1;
-      const fy = p.facingY || 0;
+      // facing is a unit vector; only fall back to "right" when it has never been set
+      const fl = Math.hypot(p.facingX, p.facingY);
+      const fx = fl > 0 ? p.facingX / fl : 1;
+      const fy = fl > 0 ? p.facingY / fl : 0;
       let dist = sk.radius;
       // shorten the blink if the destination is blocked
       while (dist > 20 && pointBlocked(w, p.x + fx * dist, p.y + fy * dist, p.r)) dist -= 20;

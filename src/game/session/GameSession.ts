@@ -208,7 +208,10 @@ export class GameSession {
       return;
     }
     if (this.phase !== 'playing') return;
-    if (!this.started) this.begin();
+    if (!this.started) {
+      this.begin();
+      if (this.phase !== 'playing') return; // begin() opened a level-up (boss rush / extra choice)
+    }
     w.tick++;
     w.time += dt;
     w.killsThisTick = 0;
@@ -341,7 +344,14 @@ export class GameSession {
     this.banishes--;
     this.banished.add(opt.id);
     const others = this.levelUpOptions.filter((_, i) => i !== index).map((o) => o.id);
-    const repl = rollOptions(this.world, { banished: this.banished }, this.world.upgradeRng, 1, others);
+    // keep the screen's rules: a Weapon Discovery level-up only offers new weapons
+    const repl = rollOptions(
+      this.world,
+      { banished: this.banished, newWeaponsOnly: this.world.pendingDiscovery > 0 },
+      this.world.upgradeRng,
+      1,
+      others,
+    );
     this.levelUpOptions = this.levelUpOptions.map((o, i) => (i === index ? repl[0] : o)).filter(Boolean);
     return true;
   }

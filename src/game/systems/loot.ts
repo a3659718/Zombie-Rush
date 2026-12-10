@@ -19,7 +19,7 @@ export function spawnPickup(w: World, kind: PickupKind, x: number, y: number, va
       return merge;
     }
   }
-  const p = w.pickups.acquire();
+  const p = w.pickups.acquire() ?? reclaimPickup(w);
   if (!p) return null;
   p.kind = kind;
   p.x = x;
@@ -33,6 +33,26 @@ export function spawnPickup(w: World, kind: PickupKind, x: number, y: number, va
   return p;
 }
 
+/** Kinds that may be removed (oldest first) when the pool is full, so XP gems and chests never vanish. */
+const RECLAIMABLE: PickupKind[] = ['gold', 'heal', 'magnet'];
+
+/**
+ * Pool exhausted (long endless runs leave hundreds of uncollected coins): recycle the oldest
+ * coin / heal / magnet that is not being pulled toward the player. Never recycles gems, chests or
+ * supply drops.
+ */
+function reclaimPickup(w: World): Pickup | null {
+  let victim: Pickup | null = null;
+  for (const kind of RECLAIMABLE) {
+    for (const it of w.pickups.items)
+      if (it.active && it.kind === kind && !it.pulled && (!victim || it.t > victim.t)) victim = it;
+    if (victim) break;
+  }
+  if (!victim) return null;
+  w.pickups.release(victim);
+  return w.pickups.acquire();
+}
+
 export function dropLoot(w: World, e: Enemy): void {
   if (w.cfg.benchmark) return;
   const def = e.def;
@@ -41,7 +61,8 @@ export function dropLoot(w: World, e: Enemy): void {
   if (e.boss) xp = e.boss.mini ? 40 : 120;
   spawnPickup(w, 'gem', e.x, e.y, xp);
   const luck = w.player.stats.luck;
-  if (w.rng.next() < def.goldChance * luck * w.mods.gold) {
+  // Gold Rush / Blood Moon multiply the coin VALUE on pickup (collect); not the drop chance too
+  if (w.rng.next() < def.goldChance * luck) {
     spawnPickup(w, 'gold', e.x + w.rng.range(-8, 8), e.y + w.rng.range(-8, 8), e.elite ? 10 : 1);
   }
   const noHeal = w.cfg.mode === 'hardcore';
@@ -87,7 +108,7 @@ function collect(w: World, it: Pickup): void {
       openChest(w);
       break;
     case 'supply':
-      healPlayer(w, p.maxHp * 0.25);
+      if (w.cfg.mode !== 'hardcore') healPlayer(w, p.maxHp * 0.25);
       w.stats.gold += 15;
       for (const g of w.pickups.items) if (g.active && g.kind === 'gem') g.pulled = true;
       break;

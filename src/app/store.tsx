@@ -30,9 +30,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     audio.setMuted(s.muted);
   }, [s.musicVolume, s.sfxVolume, s.muted]);
   useEffect(() => {
+    // Mobile Safari / installed PWAs are often killed from the app switcher without a pagehide;
+    // becoming hidden is the last reliable moment to persist the debounced save.
     const flush = () => saveManager.flush();
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
     window.addEventListener('pagehide', flush);
-    return () => window.removeEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onVis);
+    };
   }, []);
   const value = useMemo<Store>(
     () => ({ save, update: (fn, imm) => saveManager.update(fn, imm), t }),

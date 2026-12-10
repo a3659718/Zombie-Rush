@@ -1,3 +1,5 @@
+import type { TFn } from '../i18n';
+
 export function fmtTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -45,4 +47,13 @@ export function download(filename: string, text: string, mime = 'application/jso
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Human-readable name for a death cause / damage source id (enemy, boss, hazard, event, quit). */
+export function causeName(id: string, t: TFn): string {
+  for (const k of [`enemy.${id}.name`, `boss.${id}.name`, `cause.${id}`]) {
+    const s = t(k);
+    if (s !== k) return s;
+  }
+  return t('cause.unknown');
 }

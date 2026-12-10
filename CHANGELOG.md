@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
+## [0.2.1] – 2026-12-10
+
+Fixes from a full code review. Each gameplay fix has a regression test that fails on 0.2.0.
+
+### Fixed
+
+- Mobile: level-up, pause and result dialogs can be scrolled by touch again. Before, content
+  below the fold (reroll / skip / banish, Quit, result stats) was unreachable on small or
+  landscape phones.
+- Auto quality no longer drops to blurry "low" on 30 fps-capped devices (iOS Low Power Mode,
+  battery savers). It now uses the real work per frame, and can raise quality again.
+- iOS: sound comes back after a phone call or app switch when the player resumes the game.
+- Ninja Blink travels straight when facing exactly up or down (it went diagonally, ~41 % too far).
+- Hardcore really has no healing: supply drops and the Rookie's Adrenaline no longer heal there.
+- Gold Rush / Blood Moon multiplied gold twice (×9 instead of ×3).
+- Death causes show readable names (lab laser, map hazards, meteor shower, gave up) in both languages.
+- Endless: in long runs the pickup pool filled up and new XP gems and evolution chests silently
+  vanished. Old uncollected coins / heals / magnets are now recycled instead.
+- Boss sweeping lasers (Mechanical Abomination phase 2, Zombie Commander phase 3) now rotate as
+  designed: three telegraphed volleys.
+- Burn damage on bosses counts in the result screen's damage and DPS.
+- Banish during a Weapon Discovery level-up replaces the card with another new weapon.
+- Settings and purchases are saved when the app goes to the background (iOS may kill it without
+  `pagehide`).
+- Two open tabs: the second tab's "update" button reloads instead of doing nothing.
+- Keyboard: Space / Enter activate the focused button; the skill button works with the keyboard.
+- Local statistics: upgrade "offered" counts no longer double when pausing during a level-up.
+- Developer tools: Balance Lab files can no longer skip the final boss or crash Endless;
+  Benchmark timers are cleared when leaving the screen.
+
 ## [0.2.0] – 2026-12-05
 
 First complete playable version.

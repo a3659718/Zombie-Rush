@@ -310,11 +310,14 @@ export class GameEngine {
     this.qualityTimer += dt;
     if (this.qualityTimer < 2) return;
     this.qualityTimer = 0;
-    const avg = this.perf.avgFrame;
     const q = this.renderer.quality;
-    if (avg > 24 && q !== 'low') this.renderer.setQuality(q === 'high' ? 'medium' : 'low');
-    else if (avg < 15 && q !== 'high' && this.perf.totalFrames > 600)
-      this.renderer.setQuality(q === 'low' ? 'medium' : 'high');
+    const next = nextQuality(
+      q,
+      this.perf.avgSim + this.perf.avgRender,
+      this.perf.avgFrame,
+      this.perf.totalFrames,
+    );
+    if (next !== q) this.renderer.setQuality(next);
   }
 
   hud(): HudSnapshot {
@@ -422,6 +425,8 @@ export class GameEngine {
   }
 
   resume(): void {
+    // called from a tap / key press: the one moment iOS lets us restart an interrupted AudioContext
+    audio.unlock();
     this.input.reset();
     this.session.resume();
     this.last = performance.now();
@@ -496,4 +501,22 @@ export class GameEngine {
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
+}
+
+/**
+ * Adaptive quality step (pure, unit-tested). Decides on the work actually done per frame
+ * (sim + render ms), not on the frame interval alone: devices capped at 30 fps (iOS Low Power
+ * Mode, battery savers) have ~33 ms intervals with an idle CPU and must not be pushed to blurry
+ * low quality. Below 25 fps (interval > 40 ms) quality drops regardless of the cause.
+ */
+export function nextQuality(
+  q: QualityLevel,
+  workMs: number,
+  intervalMs: number,
+  totalFrames: number,
+): QualityLevel {
+  if ((workMs > 11 || intervalMs > 40) && q !== 'low') return q === 'high' ? 'medium' : 'low';
+  if (workMs < 6 && intervalMs < 36 && q !== 'high' && totalFrames > 600)
+    return q === 'low' ? 'medium' : 'high';
+  return q;
 }

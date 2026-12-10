@@ -4,7 +4,7 @@ import type { TFn } from '../i18n';
 import type { MatchRewards } from '../progression/progression';
 import type { Best } from '../storage/schema';
 import { WEAPON_BY_ID } from '../config/weapons.config';
-import { fmtNum, fmtTime } from '../utils/format';
+import { causeName, fmtNum, fmtTime } from '../utils/format';
 
 interface Props {
   result: MatchResult;
@@ -140,15 +140,6 @@ export function ResultScreen({ result: r, rewards, personalBest, t, onAgain, onL
       </div>
     </div>
   );
-}
-
-function causeName(id: string, t: TFn): string {
-  const keys = [`enemy.${id}.name`, `boss.${id}.name`];
-  for (const k of keys) {
-    const s = t(k);
-    if (s !== k) return s;
-  }
-  return id;
 }
 
 function Stat({ label, value, testId }: { label: string; value: string; testId?: string }) {

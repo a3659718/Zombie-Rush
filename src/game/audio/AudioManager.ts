@@ -88,7 +88,7 @@ export class AudioManager {
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       this.applyVolumes();
     }
-    if (this.ctx.state === 'suspended') void this.ctx.resume();
+    if (this.ctx.state !== 'running' && this.ctx.state !== 'closed') void this.ctx.resume();
   }
 
   applyVolumes(): void {
@@ -107,8 +107,9 @@ export class AudioManager {
     if (this.ctx && this.ctx.state === 'running') void this.ctx.suspend();
   }
 
+  /** iOS Safari uses the non-standard 'interrupted' state after calls / app switches. */
   resume(): void {
-    if (this.ctx && this.ctx.state === 'suspended') void this.ctx.resume();
+    if (this.ctx && this.ctx.state !== 'running' && this.ctx.state !== 'closed') void this.ctx.resume();
   }
 
   play(name: SfxName, pitch = 1): void {

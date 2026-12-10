@@ -94,6 +94,15 @@ export const en = {
     build: 'Current build',
     evoTitle: 'Evolution progress',
   },
+  cause: {
+    labLaser: 'Lab Laser',
+    frozenHazard: 'Ice Hazard',
+    desertHazard: 'Fire Zone',
+    spaceHazard: 'Meteor Strike',
+    meteorShower: 'Meteor Shower',
+    quit: 'Gave up',
+    unknown: 'Unknown',
+  },
   result: {
     victory: 'VICTORY',
     perfect: 'PERFECT VICTORY',
@@ -357,7 +366,7 @@ export const en = {
     endless: { name: 'Endless Survival', desc: 'No time limit. A boss every 2 minutes.' },
     bossRush: { name: 'Boss Rush', desc: 'Three bosses in a row. Upgrades after each.' },
     oneWeapon: { name: 'One Weapon', desc: 'Only your starting weapon. Build with passives.' },
-    hardcore: { name: 'Hardcore', desc: 'Harder enemies, no healing. No permanent upgrades.' },
+    hardcore: { name: 'Hardcore', desc: 'Harder enemies, no healing of any kind. No permanent upgrades.' },
   },
   event: {
     supplyDrop: { name: 'Supply Drop', desc: 'A crate landed nearby!' },

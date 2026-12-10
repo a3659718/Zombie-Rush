@@ -45,10 +45,20 @@ export function Benchmark({ onBack }: { onBack: () => void }) {
   const [results, setResults] = useState<BenchResult[]>([]);
   const engineRef = useRef<GameEngine | null>(null);
 
-  useEffect(() => () => engineRef.current?.dispose(), []);
+  // timers of the run in progress: cleared on unmount and before a new run
+  const timersRef = useRef<{ stop: () => void } | null>(null);
+
+  useEffect(
+    () => () => {
+      timersRef.current?.stop();
+      engineRef.current?.dispose();
+    },
+    [],
+  );
 
   const run = () => {
     if (!wrap.current || !canvas.current) return;
+    timersRef.current?.stop();
     engineRef.current?.dispose();
     setRunning(true);
     const engine = new GameEngine(
@@ -79,8 +89,9 @@ export function Benchmark({ onBack }: { onBack: () => void }) {
       peakE = Math.max(peakE, engine.session.world.enemies.active);
       peakP = Math.max(peakP, engine.session.world.projectiles.active);
     }, 250);
-    setTimeout(
+    const done = setTimeout(
       () => {
+        timersRef.current = null;
         clearTimeout(warm);
         clearInterval(sample);
         const f = engine.perf.record ?? [];
@@ -115,6 +126,13 @@ export function Benchmark({ onBack }: { onBack: () => void }) {
       },
       (duration + 2) * 1000,
     );
+    timersRef.current = {
+      stop: () => {
+        clearTimeout(warm);
+        clearInterval(sample);
+        clearTimeout(done);
+      },
+    };
   };
 
   const csv = () => {

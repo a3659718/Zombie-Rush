@@ -23,6 +23,12 @@ function notify(w: ServiceWorker) {
 export function applyUpdate(): void {
   if (!waiting) return;
   updateAccepted = true;
+  // Another tab may already have accepted this update: the worker is then active (or replaced)
+  // and SKIP_WAITING would do nothing. This tab still runs old code, so just reload it.
+  if (waiting.state !== 'installed') {
+    location.reload();
+    return;
+  }
   waiting.postMessage({ type: 'SKIP_WAITING' });
 }
 

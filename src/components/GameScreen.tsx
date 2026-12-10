@@ -37,6 +37,8 @@ export function GameScreen({ cfg, balance, debug, onExit, onPhase, onRestart }: 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GameEngine | null>(null);
   const offeredRef = useRef<string[]>([]);
+  // the same options are re-sent after a pause or a banish; count each offered card only once
+  const countedRef = useRef(new WeakSet<UpgradeOption>());
   const quittingRef = useRef(false);
   const [hud, setHud] = useState<HudSnapshot | null>(null);
   const [options, setOptions] = useState<UpgradeOption[] | null>(null);
@@ -66,7 +68,11 @@ export function GameScreen({ cfg, balance, debug, onExit, onPhase, onRestart }: 
       {
         onHud: setHud,
         onLevelUp: (opts) => {
-          offeredRef.current.push(...opts.map((o) => o.id));
+          for (const o of opts)
+            if (!countedRef.current.has(o)) {
+              countedRef.current.add(o);
+              offeredRef.current.push(o.id);
+            }
           setOptions([...opts]);
         },
         onEnd: (r) => {

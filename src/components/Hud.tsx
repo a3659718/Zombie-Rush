@@ -121,6 +121,10 @@ export function Hud({ hud, t, onPause, onSkill }: Props) {
           e.stopPropagation();
           onSkill();
         }}
+        // keyboard / switch activation (pointer activation is handled on pointerdown for latency)
+        onClick={(e) => {
+          if (e.detail === 0) onSkill();
+        }}
         aria-label={`${t('hud.skill')}: ${t(`skill.${hud.skillKind}`)}`}
         data-testid="skill-btn"
         style={{ ['--pct' as string]: `${skillPct}%` }}
