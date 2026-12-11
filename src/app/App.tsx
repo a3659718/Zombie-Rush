@@ -1,4 +1,4 @@
-import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { StoreProvider, useStore, saveManager } from './store';
 import { APP_TRANSITIONS, StateMachine, type AppState } from '../game/core/StateMachine';
 import { MainMenu, type MenuPage } from '../components/MainMenu';
@@ -6,14 +6,17 @@ import { CharacterSelect } from '../components/CharacterSelect';
 import { MatchSetup } from '../components/MatchSetup';
 import { Achievements, Collection, SettingsScreen, Stats, Upgrades } from '../components/InfoScreens';
 import { GameScreen } from '../components/GameScreen';
-import { Benchmark } from '../components/Benchmark';
-import { BalanceLab } from '../components/BalanceLab';
 import { UpdateBanner } from '../components/UpdateBanner';
 import { buildMatchConfig } from '../progression/progression';
 import type { MatchConfig } from '../types/game';
 import type { Balance } from '../config/balance.config';
 import { audio } from '../game/audio/AudioManager';
 import type { SessionPhase } from '../game/session/GameSession';
+
+// Developer tools are loaded on demand so players never download them (or the headless
+// simulator they use). The service worker still precaches these chunks for offline use.
+const Benchmark = lazy(() => import('../components/Benchmark').then((m) => ({ default: m.Benchmark })));
+const BalanceLab = lazy(() => import('../components/BalanceLab').then((m) => ({ default: m.BalanceLab })));
 
 export const appMachine = new StateMachine<AppState>('BOOT', APP_TRANSITIONS);
 
@@ -111,9 +114,17 @@ function Shell() {
           }}
         />
       )}
-      {view.kind === 'bench' && <Benchmark onBack={() => goMenu('settings')} />}
-      {view.kind === 'lab' && (
-        <BalanceLab onBack={() => goMenu('settings')} override={labOverride} setOverride={setLabOverride} />
+      {(view.kind === 'bench' || view.kind === 'lab') && (
+        <Suspense fallback={<div className="screen" aria-busy="true" />}>
+          {view.kind === 'bench' && <Benchmark onBack={() => goMenu('settings')} />}
+          {view.kind === 'lab' && (
+            <BalanceLab
+              onBack={() => goMenu('settings')}
+              override={labOverride}
+              setOverride={setLabOverride}
+            />
+          )}
+        </Suspense>
       )}
       {view.kind === 'menu' && (
         <div className="menu-scroll">

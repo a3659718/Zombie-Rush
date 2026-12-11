@@ -2,12 +2,12 @@
 
 ## Budgets
 
-| Item                        | Budget                                                                               |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| Frame (60 Hz)               | 16.7 ms total; simulation + render target < 8 ms on a mid-range phone at 300 enemies |
-| Fixed steps per frame       | ≤ 5 (after that, time is dropped rather than spiralling)                             |
-| JS bundle                   | 440 KB raw / **138 KB gzip** (single chunk, React included); CSS 17 KB               |
-| Allocations in the hot loop | none for entities and effects (pools + FX ring buffer)                               |
+| Item                        | Budget                                                                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Frame (60 Hz)               | 16.7 ms total; simulation + render target < 8 ms on a mid-range phone at 300 enemies                                                      |
+| Fixed steps per frame       | ≤ 5 (after that, time is dropped rather than spiralling)                                                                                  |
+| JS bundle                   | 433 KB raw / **139 KB gzip** main chunk (React included); dev tools load on demand (Benchmark 1.6 KB, Balance Lab 2.8 KB gzip); CSS 17 KB |
+| Allocations in the hot loop | none for entities and effects (pools + FX ring buffer)                                                                                    |
 
 ## Techniques
 
@@ -95,4 +95,4 @@ Chrome / Safari window and on target phones, then add the exported JSON here.
 - Canvas2D draw calls grow with on-screen enemies. If phones struggle above ~300 on screen, the
   next step is batching by sprite into a single `drawImage` atlas pass, or a WebGL renderer behind
   the same `Renderer` interface.
-- The single JS chunk could be split (menus vs. engine), but at 138 KB gzip this has not been needed.
+- The developer tools (Benchmark, Balance Lab) are already split out (saves ~2 KB gzip for players). Splitting menus from the engine has not been needed at 139 KB gzip.

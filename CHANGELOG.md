@@ -6,6 +6,14 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 Fixes from a full code review. Each gameplay fix has a regression test that fails on 0.2.0.
 
+### Changed
+
+- Main menu top bar stays on one line on narrow phones (320–480 px), even with large coin counts.
+- Benchmark and Balance Lab load on demand, so players no longer download them (main chunk
+  141.0 → 138.8 KB gzip; both chunks are still precached for offline use).
+- GitHub Actions upgraded to their Node 24 releases (checkout v7, setup-node v7,
+  configure-pages v6, upload-pages-artifact v5, deploy-pages v5, upload-artifact v7).
+
 ### Fixed
 
 - Mobile: level-up, pause and result dialogs can be scrolled by touch again. Before, content

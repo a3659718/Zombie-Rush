@@ -1232,3 +1232,29 @@ kbd {
     animation: none;
   }
 }
+
+/* Narrow phones: keep the main menu top bar on one line, even with large coin counts. */
+@media (max-width: 480px) {
+  .topbar {
+    gap: 6px;
+  }
+  .topbar .pill {
+    padding: 6px 9px;
+    font-size: 0.85em;
+    gap: 4px;
+  }
+  .topbar .mini-bar {
+    width: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .topbar {
+    gap: 4px;
+  }
+  .topbar .pill {
+    padding: 6px 7px;
+  }
+  .topbar .mini-bar {
+    display: none;
+  }
+}
