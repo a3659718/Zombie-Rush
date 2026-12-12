@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
+## [0.3.0] – 2026-12-12
+
+### Added
+
+- 4 new evolutions, so every base weapon now evolves (16 in total):
+  - Shadow Storm (Shuriken + Rapid Fire)
+  - Singularity Core (Plasma Orb + Maximum HP)
+  - Tesla Storm (Electric Field + Pickup Radius)
+  - Fortress Battery (Auto Turret + Attack Power); evolved turrets fire twice as fast
+- Content-integrity tests: every weapon has one valid evolution and names in both languages.
+
+### Changed
+
+- Gunslinger damage multiplier 1.15 → 1.08.
+- Pyromancer HP 95 → 115, armor +1, fire bonus +35 %, Flame Burst cooldown 12 s.
+- Ninja HP 85 → 95.
+- See docs/GAME_BALANCE.md for the simulation data behind these numbers.
+
 ## [0.2.1] – 2026-12-10
 
 Fixes from a full code review. Each gameplay fix has a regression test that fails on 0.2.0.

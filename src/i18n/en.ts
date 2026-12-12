@@ -309,6 +309,13 @@ export const en = {
     apocalypseRain: { name: 'Apocalypse Rain', desc: 'A rain of five meteors at once.' },
     infiniteBlades: { name: 'Infinite Blades', desc: 'Two rings of blades whirl around you.' },
     hurricane: { name: 'Hurricane', desc: 'Three long-lasting storms that drag zombies in.' },
+    shadowStorm: { name: 'Shadow Storm', desc: 'A wide fan of piercing, high-crit shuriken.' },
+    singularityCore: {
+      name: 'Singularity Core',
+      desc: 'Huge, slow orbs that pierce everything and slow zombies.',
+    },
+    teslaStorm: { name: 'Tesla Storm', desc: 'Wide, rapid electric pulses that slow everything nearby.' },
+    fortressBattery: { name: 'Fortress Battery', desc: 'Deploys three long-lived, rapid-fire turrets.' },
   },
   passive: {
     might: { name: 'Attack Power', desc: '+10% damage' },

@@ -301,6 +301,10 @@ export const zhTW: Shape<Dict> = {
     apocalypseRain: { name: '末日流星雨', desc: '一次降下五顆隕石。' },
     infiniteBlades: { name: '無限刀刃', desc: '兩圈刀刃環繞旋轉。' },
     hurricane: { name: '颶風', desc: '三道持久風暴，將殭屍捲入。' },
+    shadowStorm: { name: '影刃風暴', desc: '扇形射出大量穿透、高暴擊的手裏劍。' },
+    singularityCore: { name: '奇點核心', desc: '巨大的緩慢能量球，穿透一切並使殭屍減速。' },
+    teslaStorm: { name: '特斯拉風暴', desc: '大範圍、高頻率的電擊脈衝，使周圍敵人減速。' },
+    fortressBattery: { name: '要塞砲陣', desc: '一次部署三座持續更久、射速更快的砲塔。' },
   },
   passive: {
     might: { name: '攻擊力', desc: '傷害 +10%' },

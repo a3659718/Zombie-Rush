@@ -93,6 +93,9 @@ v = victory, s = survival, d = defeat.
 
 ### Reading the results
 
+> Superseded: these conclusions came from 3 seeds per row. See the 0.3.0 section below for
+> larger samples.
+
 - The difficulty curve works as intended: the starting map is survivable, and later maps (which
   unlock with account level, i.e. after meta upgrades) kill a fresh Rookie more often.
   **Desert Wasteland is the outlier** (0/3 for the bot): fire zones plus the Inferno Beast's charges
@@ -111,6 +114,58 @@ $env:CHARS="rookie,gunslinger,engineer,scientist,ninja,pyromancer,guardian,frost
 ```
 
 Results are also written to `perf-results/balance.json`.
+
+## 0.3.0 tuning (2026-12-12): characters and 4 new evolutions
+
+The 2026-12-05 tables above used **3 seeds per row**, which turned out to be mostly noise. With
+12–24 seeds the variation is still about ±2 clears out of 12, so only large, repeated differences
+are treated as real. Below, "cleared" means survival or victory. AutoPlayer, Abandoned City, Normal.
+
+### New evolutions: matched to 1.7–2.5× their Lv 5 base weapon
+
+DPS was measured against 80 immortal, frozen targets placed 50–450 px from the player, so short-
+range weapons (auras, orbits) are measured fairly. The dense layout favours area weapons.
+
+| Evolution                | Recipe                         | Base Lv 5 DPS | Evolved DPS | Ratio |
+| ------------------------ | ------------------------------ | ------------- | ----------- | ----- |
+| Shadow Storm             | Shuriken + Rapid Fire          | 392           | 929         | 2.4×  |
+| Singularity Core         | Plasma Orb + Maximum HP        | 337           | 797         | 2.4×  |
+| Tesla Storm (also slows) | Electric Field + Pickup Radius | 592           | 1030        | 1.7×  |
+| Fortress Battery         | Auto Turret + Attack Power     | 162           | 404         | 2.5×  |
+
+For reference, existing evolutions range from 1.1× (Absolute Zero, which mainly slows / freezes)
+and 1.2× (Gatling Storm) up to 3.5× (Infinite Blades); evening those out is a possible follow-up.
+
+**Lesson:** the evolution passive matters beyond the evolution itself. While a weapon is held, its
+evolution passive is offered ×2.2 more often, crowding out other picks. With Shuriken + Critical
+Chance and Plasma Orb + Attack Power, Ninja and Scientist each lost about 2 of 12 clears because
+survival picks were crowded out (confirmed by removing the two recipes). Recipes were changed to
+Rapid Fire and Maximum HP. HP Regeneration was avoided because it is never offered in Hardcore.
+
+### Character changes
+
+| Character  | Change                                                                             |
+| ---------- | ---------------------------------------------------------------------------------- |
+| Gunslinger | damage multiplier 1.15 → 1.08 (keeps Lv 2 pistol, crit, attack speed)              |
+| Pyromancer | HP 95 → 115, armor 0 → 1, fire bonus +25 % → +35 %, Flame Burst cooldown 15 → 12 s |
+| Ninja      | HP 85 → 95 (offsets the higher-risk Shadow Storm build)                            |
+
+### Results, 12 seeds each (cleared / 12)
+
+| Character  | 0.2.1            | 0.3.0 | Notes                                                               |
+| ---------- | ---------------- | ----- | ------------------------------------------------------------------- |
+| Rookie     | –                | 11    |                                                                     |
+| Gunslinger | 11 (2 victories) | 10    | nerf worked: fewer boss kills, still strong                         |
+| Pyromancer | 7                | 10    | 1 victory                                                           |
+| Guardian   | –                | 10    |                                                                     |
+| Scientist  | 8                | 9     |                                                                     |
+| Frost Mage | –                | 9     |                                                                     |
+| Ninja      | 10               | 6     | 24 seeds before the HP change: 20 → 15 cleared, but victories 1 → 4 |
+| Engineer   | 7                | 4     | config unchanged; lowest in every run (7, 5, 6, 4)                  |
+
+**Open issues for human playtests:** Engineer is consistently the weakest for the bot (its drones
+and turrets do little early damage), and Ninja is now boom-or-bust. The bot does not dodge, which
+undervalues fast, fragile characters, so these two need real player data before further changes.
 
 ## Local analytics
 

@@ -12,7 +12,7 @@ Execution order used for v0.2.0, with status. ✅ = done and verified, ⚠️ = 
 | 6   | Horde Director (budget, stages, caps, hordes)                              | ✅     | unit-tested                                                                               |
 | 7   | XP, gems, level-up queue, 3-choice upgrades, reroll / skip / banish        | ✅     | unit + E2E                                                                                |
 | 8   | Passives (18) and stat caps                                                | ✅     |                                                                                           |
-| 9   | Evolutions (12) + chests                                                   | ✅     | unit-tested                                                                               |
+| 9   | Evolutions (16) + chests                                                   | ✅     | unit-tested                                                                               |
 | 10  | Bosses (6) with phase FSM and telegraphs                                   | ✅     | unit-tested                                                                               |
 | 11  | Maps (6), obstacles, hazards                                               | ✅     | every map × character smoke-tested                                                        |
 | 12  | Random events (10)                                                         | ✅     |                                                                                           |

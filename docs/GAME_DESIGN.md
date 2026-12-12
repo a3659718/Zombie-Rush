@@ -44,22 +44,27 @@ Weapon at Lv 5 + the listed passive owned → the next **evolution chest** (drop
 mini boss, bosses and the Mystery Chest event) evolves it. The evolved weapon replaces the base one
 in the same slot. Its stats reset, and the result screen still credits the base form's damage.
 
-| Base weapon   | + Passive          | → Evolution        |
-| ------------- | ------------------ | ------------------ |
-| Pistol        | Rapid Fire         | Gatling Storm      |
-| Shotgun       | Ammo Expansion     | Thunder Cannon     |
-| Boomerang     | Projectile Speed   | Cyclone Blades     |
-| Lightning     | Energy Core        | Chain Thunderstorm |
-| Fireball      | Area Expansion     | Inferno Vortex     |
-| Frost Aura    | Cooldown Reduction | Absolute Zero      |
-| Combat Drone  | Mechanical Core    | Drone Legion       |
-| Energy Shield | Defense Armor      | Reflective Barrier |
-| Laser Beam    | Energy Core        | Solar Beam         |
-| Meteor        | Critical Power     | Apocalypse Rain    |
-| Spin Blade    | Rapid Fire         | Infinite Blades    |
-| Tornado       | Duration           | Hurricane          |
+| Base weapon    | + Passive          | → Evolution        |
+| -------------- | ------------------ | ------------------ |
+| Pistol         | Rapid Fire         | Gatling Storm      |
+| Shotgun        | Ammo Expansion     | Thunder Cannon     |
+| Boomerang      | Projectile Speed   | Cyclone Blades     |
+| Lightning      | Energy Core        | Chain Thunderstorm |
+| Fireball       | Area Expansion     | Inferno Vortex     |
+| Frost Aura     | Cooldown Reduction | Absolute Zero      |
+| Combat Drone   | Mechanical Core    | Drone Legion       |
+| Energy Shield  | Defense Armor      | Reflective Barrier |
+| Laser Beam     | Energy Core        | Solar Beam         |
+| Meteor         | Critical Power     | Apocalypse Rain    |
+| Spin Blade     | Rapid Fire         | Infinite Blades    |
+| Tornado        | Duration           | Hurricane          |
+| Shuriken       | Rapid Fire         | Shadow Storm       |
+| Plasma Orb     | Maximum HP         | Singularity Core   |
+| Electric Field | Pickup Radius      | Tesla Storm        |
+| Auto Turret    | Attack Power       | Fortress Battery   |
 
-Shuriken, Plasma Orb, Electric Field and Auto Turret have no evolution yet (see ROADMAP).
+Every base weapon has exactly one evolution (16 in total). Evolution passives were chosen so the
+upgrade bias they create does not pull fragile characters away from survival picks (see GAME_BALANCE).
 
 ## Weapons (16 base)
 
@@ -97,8 +102,8 @@ Global caps (`STAT_CAPS`) keep crit, cooldown, armor and projectile counts sane.
 | Gunslinger      | 神槍手     | 95  | 205   | Pistol (Lv 2) | Bullet Storm: 24-shot ring (14 s)              | 300 coins      |
 | Engineer        | 工程師     | 110 | 190   | Combat Drone  | Defense Bot (18 s)                             | 500 coins      |
 | Scientist       | 科學家     | 100 | 195   | Plasma Orb    | Energy Pulse: knockback, clears bullets (12 s) | First Survivor |
-| Ninja           | 忍者       | 85  | 240   | Shuriken      | Blink with brief invulnerability (6 s)         | 700 coins      |
-| Pyromancer      | 火焰術士   | 95  | 195   | Fireball      | Flame Burst (15 s)                             | account Lv 3   |
+| Ninja           | 忍者       | 95  | 240   | Shuriken      | Blink with brief invulnerability (6 s)         | 700 coins      |
+| Pyromancer      | 火焰術士   | 115 | 195   | Fireball      | Flame Burst (12 s)                             | account Lv 3   |
 | Guardian        | 守護者     | 170 | 175   | Energy Shield | Aegis: 3 s invulnerable (25 s)                 | 900 coins      |
 | Frost Mage      | 冰霜法師   | 100 | 190   | Frost Aura    | Frost Shock: freeze area (16 s)                | Metamorphosis  |
 

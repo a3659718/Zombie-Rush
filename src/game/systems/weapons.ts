@@ -198,7 +198,7 @@ function updateAura(w: World, wi: WeaponInstance): void {
     const e = items[w.queryBuf[i]];
     damageEnemy(w, e, s.damage, wi, s.crit, p.x, p.y, s.knockback, wi.def.status);
   }
-  if (wi.def.id === 'electricField' || (wi.def.evolved && w.tick % 6 === 0))
+  if (wi.def.id === 'electricField' || wi.def.id === 'teslaStorm' || (wi.def.evolved && w.tick % 6 === 0))
     emitFx(w, 'pulse', p.x, p.y, s.area, wi.def.color);
 }
 
@@ -420,7 +420,7 @@ function deployTurret(w: World, wi: WeaponInstance): void {
       weapon: wi,
       damage: s.damage,
       range: s.range,
-      fireRate: 0.5,
+      fireRate: wi.def.evolved ? 0.25 : 0.5,
       angle: a,
     });
   }

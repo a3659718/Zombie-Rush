@@ -19,6 +19,10 @@ export const EVOLUTIONS: EvolutionRecipe[] = [
   { id: 'evo_apocalypse', weapon: 'meteor', passive: 'critDamage', result: 'apocalypseRain' },
   { id: 'evo_infinite', weapon: 'spinBlade', passive: 'attackSpeed', result: 'infiniteBlades' },
   { id: 'evo_hurricane', weapon: 'tornado', passive: 'duration', result: 'hurricane' },
+  { id: 'evo_shadowStorm', weapon: 'shuriken', passive: 'attackSpeed', result: 'shadowStorm' },
+  { id: 'evo_singularity', weapon: 'plasmaOrb', passive: 'maxHp', result: 'singularityCore' },
+  { id: 'evo_tesla', weapon: 'electricField', passive: 'magnet', result: 'teslaStorm' },
+  { id: 'evo_fortress', weapon: 'autoTurret', passive: 'might', result: 'fortressBattery' },
 ];
 
 export const EVOLUTION_BY_WEAPON: Record<string, EvolutionRecipe> = Object.fromEntries(

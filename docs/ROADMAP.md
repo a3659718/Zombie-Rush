@@ -15,7 +15,6 @@ Ordered by the project priorities: Playable > Fun > Replayable > Mobile > Perfor
 
 ## Soon
 
-- Evolutions for Shuriken, Plasma Orb, Electric Field and Auto Turret (4 more recipes).
 - Hand-drawn sprite / icon set replacing emoji icons in the UI. Keep procedural fallbacks.
 - Seeded replays: store seed + per-tick input, then rewatch or share a run. The simulation is already
   deterministic, so only input recording is needed.

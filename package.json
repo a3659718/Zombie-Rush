@@ -1,7 +1,7 @@
 {
   "name": "zombie-rush-180",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Zombie Rush: 180 — 180 Seconds. Endless Zombies. One Survivor.",
   "type": "module",
   "license": "MIT",
